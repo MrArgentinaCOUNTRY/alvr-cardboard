@@ -13,8 +13,6 @@ jobs:
         with:
           distribution: 'temurin'
           java-version: '17'
-      - name: Setup Android SDK & NDK
-        uses: android-actions/setup-android@v3
       - name: Install Rust & Android Targets
         run: |
           rustup target add aarch64-linux-android armv7-linux-androideabi
