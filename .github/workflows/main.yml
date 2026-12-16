@@ -1,0 +1,31 @@
+name: Build ALVR Cardboard APK
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+      - name: Setup Android SDK & NDK
+        uses: android-actions/setup-android@v3
+      - name: Install Rust & Android Targets
+        run: |
+          rustup target add aarch64-linux-android armv7-linux-androideabi
+          cargo install cargo-ndk
+      - name: Prepare Dependencies & Build APK
+        run: |
+          chmod +x prepare-deps.sh gradlew
+          bash prepare-deps.sh
+          ./gradlew assembleDebug
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: alvr-cardboard-apk
+          path: app/build/outputs/apk/debug/*.apk
