@@ -13,11 +13,19 @@ jobs:
         with:
           distribution: 'temurin'
           java-version: '17'
-      - name: Install Rust & Android Targets
+      - name: Accept Android SDK Licenses & Install NDK
         run: |
+          yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses || true
+          $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager "ndk;25.2.9519653" "platforms;android-33" "build-tools;33.0.2"
+      - name: Install Rust 1.75 & Android Targets
+        run: |
+          rustup toolchain install 1.75.0
+          rustup default 1.75.0
           rustup target add aarch64-linux-android armv7-linux-androideabi
-          cargo install cargo-ndk
+          cargo install cargo-ndk --version 3.5.4
       - name: Prepare Dependencies & Build APK
+        env:
+          ANDROID_NDK_HOME: /usr/local/lib/android/sdk/ndk/25.2.9519653
         run: |
           chmod +x prepare-deps.sh gradlew
           bash prepare-deps.sh
