@@ -17,12 +17,12 @@ jobs:
         run: |
           yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses || true
           $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager "ndk;25.2.9519653" "platforms;android-33" "build-tools;33.0.2"
-      - name: Install Rust 1.75 & Android Targets
+      - name: Install Rust 1.85 & cargo-ndk binary
         run: |
-          rustup toolchain install 1.75.0
-          rustup default 1.75.0
+          rustup toolchain install 1.85.0
+          rustup default 1.85.0
           rustup target add aarch64-linux-android armv7-linux-androideabi
-          cargo install cargo-ndk --version 3.5.4
+          curl -L https://github.com | tar -xz -C ~/.cargo/bin
       - name: Prepare Dependencies & Build APK
         env:
           ANDROID_NDK_HOME: /usr/local/lib/android/sdk/ndk/25.2.9519653
@@ -35,3 +35,4 @@ jobs:
         with:
           name: alvr-cardboard-apk
           path: app/build/outputs/apk/debug/*.apk
+
