@@ -28,8 +28,6 @@ jobs:
         run: |
           chmod +x prepare-deps.sh gradlew
           bash prepare-deps.sh
-          rm -rf ALVR/alvr/session/openvr
-          git clone --depth 1 https://github.com/ValveSoftware/openvr.git ALVR/alvr/session/openvr
           (cd ALVR && rustup target add aarch64-linux-android armv7-linux-androideabi)
           ./gradlew assembleDebug
       - name: Upload APK

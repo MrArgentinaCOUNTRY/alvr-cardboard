@@ -1,20 +1,22 @@
-# Download ALVR source
-rm -r "ALVR"
-curl -sLS "https://github.com/alvr-org/ALVR/archive/refs/heads/master.zip" > download.zip
-unzip download.zip
-rm download.zip
-mv ALVR-master ALVR
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Download ALVR source with its OpenVR submodule.
+rm -rf ALVR
+git clone --depth 1 --recurse-submodules --shallow-submodules \
+  https://github.com/alvr-org/ALVR.git ALVR
 
 pushd ALVR
-cargo xtask prepare-deps $@
+test -f openvr/headers/openvr_driver.h
+cargo xtask prepare-deps "$@"
 popd
 
-rm -r cardboard
+rm -rf cardboard
 
 # Download sdk source
-rm -r "cardboard-master"
-curl -sLS "https://github.com/googlevr/cardboard/archive/refs/heads/master.zip" > download.zip
-unzip download.zip
+rm -rf cardboard-master download.zip
+curl -fLS "https://github.com/googlevr/cardboard/archive/refs/heads/master.zip" -o download.zip
+unzip -q download.zip
 rm download.zip
 
 # Build sdk
@@ -23,7 +25,7 @@ pushd "cardboard-master"
 popd
 
 # Prepare files
-mkdir cardboard
-mv "cardboard-master/sdk/build/outputs/aar/sdk-release.aar" cardboard/cardboard-sdk.aar
-cp "cardboard-master/sdk/include/cardboard.h" cardboard/cardboard.h
-rm -r "cardboard-master"
+mkdir -p cardboard
+mv cardboard-master/sdk/build/outputs/aar/sdk-release.aar cardboard/cardboard-sdk.aar
+cp cardboard-master/sdk/include/cardboard.h cardboard/cardboard.h
+rm -rf cardboard-master
