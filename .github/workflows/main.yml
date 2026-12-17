@@ -9,6 +9,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          submodules: recursive
       - uses: actions/setup-java@v4
         with:
           distribution: 'temurin'
@@ -28,7 +30,7 @@ jobs:
         run: |
           chmod +x prepare-deps.sh gradlew
           bash prepare-deps.sh
-          (cd ALVR && rustup target add aarch64-linux-android armv7-linux-androideabi)
+          (cd ALVR && git submodule update --init --recursive && rustup target add aarch64-linux-android armv7-linux-androideabi)
           ./gradlew assembleDebug
       - name: Upload APK
         uses: actions/upload-artifact@v4
