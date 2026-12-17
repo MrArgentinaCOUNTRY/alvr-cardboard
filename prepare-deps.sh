@@ -9,7 +9,7 @@ git clone --depth 1 --recurse-submodules --shallow-submodules \
 
 pushd ALVR
 test -f openvr/headers/openvr_driver.h
-cargo xtask prepare-deps "$@"
+cargo xtask prepare-deps --no-nvidia "$@"
 popd
 
 rm -rf cardboard
