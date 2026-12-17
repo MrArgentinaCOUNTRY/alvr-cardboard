@@ -2,13 +2,13 @@ apply plugin: 'com.android.application'
 
 android {
     namespace 'com.google.cardboard'
-    buildToolsVersion = "33.0.0"
-    compileSdkVersion 33
+    buildToolsVersion = "35.0.0"
+    compileSdkVersion 35
     ndkVersion "25.1.8937393"
     defaultConfig {
         applicationId "alvr.client.cardboard"
         minSdkVersion 26
-        targetSdkVersion 33
+        targetSdkVersion 35
         versionCode 1
         versionName "1"
         externalNativeBuild.cmake {
