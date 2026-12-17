@@ -9,6 +9,17 @@ git clone --depth 1 --recurse-submodules --shallow-submodules \
 
 pushd ALVR
 test -f openvr/headers/openvr_driver.h
+# This Cardboard app uses the generic Khronos loader, not headset-vendor runtimes.
+python3 - <<'PY'
+from pathlib import Path
+
+path = Path("alvr/xtask/src/main.rs")
+source = path.read_text()
+old = "dependencies::build_android_deps(for_ci, all_targets, false)"
+if source.count(old) != 2:
+    raise SystemExit(f"Expected 2 Android dependency calls in {path}")
+path.write_text(source.replace(old, "dependencies::build_android_deps(for_ci, all_targets, true)"))
+PY
 cargo xtask prepare-deps --no-nvidia "$@"
 popd
 
