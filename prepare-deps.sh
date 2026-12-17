@@ -4,6 +4,7 @@ set -euo pipefail
 # Download ALVR source with its OpenVR submodule.
 rm -rf ALVR
 git clone --depth 1 --recurse-submodules --shallow-submodules \
+  --branch v20.11.1 \
   https://github.com/alvr-org/ALVR.git ALVR
 
 pushd ALVR
